@@ -1,5 +1,11 @@
 students=[]
 
+def saving_students():
+    with open("students.txt","w") as file:
+        for student in students:
+            file.write(student["name"]+"|"+str(student["roll"])+"|"+str(student["marks"])+"\n")
+
+
 def add_student():
     name=input("Enter Student Name :")
 
@@ -35,8 +41,27 @@ def add_student():
     }
 
     students.append(student)
+    saving_students()
     print("Student added successfully")
 
+def old_students():
+    try:
+        with open("students.txt","r") as file:
+            for line in file:
+                name,roll,marks=line.strip().split("|")
+
+                student={
+                    "name":name,
+                    "roll":int(roll),
+                    "marks":float(marks)
+                }
+
+
+                students.append(student)
+    except FileNotFoundError:
+        pass
+    
+    
     
 
 def view_students():
@@ -88,6 +113,8 @@ def calculate_average_marks():
 
 
 print("-------------STUDENT MANAGEMENT SYSTEM------------")
+
+old_students()
 print("1.Add Student")
 print("2.View All Students")
 print("3.Search a student by Roll No")
@@ -98,7 +125,7 @@ print("5.Exit")
 while(True):
 
     try:
-        choice=int(input("Enter your choice"))
+        choice=int(input("Enter your choice : "))
     except ValueError:
         print("Choice must be between 1 to 5 ")
         continue 
@@ -126,3 +153,5 @@ while(True):
 
     else:
         print("Invalid choice ! Try Again.")
+
+
