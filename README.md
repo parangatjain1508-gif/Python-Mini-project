@@ -20,11 +20,11 @@ Screenshots demonstrating the program execution are included in this repository.
 They demonstrate adding students , viewing records and searching for students.   
 
 4) Python Concepts used
-User based input and output
-Loops and conditional statements
-Lists
-Dictionaries
-Functions
+User based input and output,
+Loops and conditional statements,
+Lists,
+Dictionaries,
+Functions,
 File Handling
 
 5) How to Run ?
