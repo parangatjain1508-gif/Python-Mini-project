@@ -1,0 +1,8 @@
+city = str(input("Enter your city :"))
+age = int(input("Enter your age :"))
+name = str(input("Enter your name :"))
+branch=str(input("Enter your branch :"))
+print("Name :",name)
+print("Branch :",branch)
+print("Age :",age)
+print("City  :",city)
